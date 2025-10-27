@@ -2,16 +2,12 @@
 
 
 import './App.css'
-import DreamOnlineHome from './components/dream'
-
-function App() {
 
 
-  return (
-    <>
-      <DreamOnlineHome/>
-    </>
-  )
+import React from "react";
+import DreamOnlineHome from './components/DreamOnlineHome.';
+
+
+export default function App() {
+  return <DreamOnlineHome />;
 }
-
-export default App

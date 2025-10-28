@@ -1,9 +1,12 @@
 
 import React, { useEffect, useState } from "react";
 import type { Product } from "../types/Product";
+type Props={
+ onAdd:(p: Product) => void ;
+ setUser:React.Dispatch<React.SetStateAction<string | null>>;  
+}
 
-
-export function AdminUpload({ onAdd }: { onAdd: (p: Product) => void }) {
+export function AdminUpload({ onAdd,setUser }: Props) {
 const [title, setTitle] = useState("");
 const [price, setPrice] = useState(0);
 const [oldPrice, setOldPrice] = useState<number | undefined>(undefined);
@@ -74,8 +77,11 @@ return (
 </div>
 <div className="row">
 <button className="primary" type="submit">Добавить товар</button>
+
 </div>
 </form>
+<button  onClick={()=>setUser(null)}>выйти</button>
 </section>
+
 );
 }

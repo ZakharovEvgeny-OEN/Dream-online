@@ -1,6 +1,14 @@
 import React, { useState } from "react";
-export function Header({ onSearch }: { onSearch: (q: string) => void }) {
+
+type Props = {
+  onSearch: (q: string) => void;
+  onLogin: () => void;
+  user: string | null;
+};
+
+export function Header({ onSearch,onLogin,user }:Props ) {
 const [q, setQ] = useState("");
+
 return (
 <header className="do-header">
 <div className="do-header-inner">
@@ -15,7 +23,11 @@ onKeyDown={(e) => { if (e.key === 'Enter') onSearch(q); }}
 <button onClick={() => onSearch(q)}>Поиск</button>
 </div>
 <div className="header-actions">
-<button className="ghost">Войти</button>
+{user ? (
+            <span>Привет, {user}!</span>
+          ) : (
+            <button className="ghost" onClick={onLogin}>Войти</button>
+          )}
 <button className="ghost">Избранное</button>
 <button className="cart">Корзина (0)</button>
 </div>

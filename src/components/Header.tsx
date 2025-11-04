@@ -4,9 +4,11 @@ type Props = {
   onSearch: (q: string) => void;
   onLogin: () => void;
   user: string | null;
+  onCartClick:() => void;
+  count:number
 };
 
-export function Header({ onSearch,onLogin,user }:Props ) {
+export function Header({ onSearch,onLogin,user,onCartClick,count }:Props ) {
 const [q, setQ] = useState("");
 
 return (
@@ -29,7 +31,7 @@ onKeyDown={(e) => { if (e.key === 'Enter') onSearch(q); }}
             <button className="ghost" onClick={onLogin}>Войти</button>
           )}
 <button className="ghost">Избранное</button>
-<button className="cart">Корзина (0)</button>
+<button className="cart" onClick={onCartClick}>Корзина ({count})</button>
 </div>
 </div>
 </header>

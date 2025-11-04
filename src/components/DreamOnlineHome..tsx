@@ -11,6 +11,7 @@ import { Banner } from "./Banner";
 import { Header } from "./Header";
 import dreamboyImg from "../assets/dreamboy.jpeg"
 import {RegisterModal} from "./RegisterModal";
+import { CartModal } from "./CartModal";
 
 const SAMPLE_PRODUCTS: Product[] = [ 
 
@@ -93,6 +94,9 @@ export default function DreamOnlineHome() {
   const [query, setQuery] = useState("");
    const [user, setUser] = useState<string | null>(null); // хранит имя пользователя
   const [showRegister, setShowRegister] = useState(false);
+  const [cartItems, setCartItems] = useState<Product[]>([]);
+  const [showCart, setShowCart] = useState(false);
+  const[count,setCount]=useState(0);
 
   useEffect(() => {
   setLoading(true);
@@ -121,12 +125,22 @@ export default function DreamOnlineHome() {
       p.title.toLowerCase().includes(query) ||
       (p.description || "").toLowerCase().includes(query)
   );
+  const handleAddToCart = (p: Product) => {
+    setCartItems(prev => [...prev, p]);
+    setCount(prev => prev + 1);
+
+  };
+
+  const handleRemoveFromCart = (id: string) => {
+    setCartItems(prev => prev.filter(p => p.id !== id));
+  };
 
   return (
     <div className="dream-online-root">
       <Header onSearch={handleSearch}
       onLogin={() => setShowRegister(true)}
-        user={user} />
+        user={user} 
+        onCartClick={() => setShowCart(true)} count={count}/>
         {showRegister && (
         <RegisterModal
           onClose={() => setShowRegister(false)}
@@ -140,7 +154,7 @@ export default function DreamOnlineHome() {
       {user ? (
         <AdminUpload onAdd={handleAdd} setUser={setUser} />
       ) : (
-        <ProductsGrid products={[]} loading={false} />
+        <ProductsGrid products={[]} loading={false} onAddToCart={handleAddToCart} />
       )}
       <main className="container">
         <Banner />
@@ -165,10 +179,17 @@ export default function DreamOnlineHome() {
 
             
             <h2 className="section-title">Популярные товары</h2>
-            <ProductsGrid products={filtered} loading={loading} />
+            <ProductsGrid products={filtered} loading={loading} onAddToCart={handleAddToCart} />
           </section>
         </div>
       </main>
+      {showCart && (
+        <CartModal
+          items={cartItems}
+          onClose={() => setShowCart(false)}
+          onRemove={handleRemoveFromCart}
+        />
+      )}
       <footer className="do-footer">
         <div className="container">
           © {new Date().getFullYear()} МЕЧТА В ОНЛАЙН — Все права защищены

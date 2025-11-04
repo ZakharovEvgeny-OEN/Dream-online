@@ -2,7 +2,7 @@ import React from "react";
 import type { Product } from "../types/Product";
 
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product,onAddToCart }: { product: Product;onAddToCart:(p: Product) => void }) {
   const discount =
     product.oldPrice && product.oldPrice > product.price
       ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className="reviews">{product.reviews ?? 0}</div>
         </div>
         <div className="card-actions">
-          <button className="add">В корзину</button>
+          <button className="add" onClick={() => onAddToCart(product)}>В корзину</button>
           <button className="more ghost">Подробнее</button>
         </div>
       </div>
